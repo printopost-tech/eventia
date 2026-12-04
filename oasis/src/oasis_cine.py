@@ -6,7 +6,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 S = sys.argv[1]; OUT = sys.argv[2]; PREV = sys.argv[3:]
 O = S + '/oasis'; SEG = O + '/seg_real'
 W, H, FPS = 1080, 1920, 30
-VY, VH = 285, 1350          # video window
+VY, VH = 0, 1920            # full-screen video
+CY0, CH0 = 285, 1350        # caption layout box
 TOTAL = 50.4
 def font(n, s): return ImageFont.truetype(S + '/fonts/' + n, s)
 GOLD = (236, 200, 130); CREAM = (255, 246, 230); WHITE = (255, 255, 255)
@@ -20,18 +21,18 @@ SC = [
     (4.2, 8.4, 'C0171', 0, (.40, .55), 'title', None),
     (8.4, 10.8, 'IMG_COTTAGES', 0, (.4, .6), 'lt', ('your winter hideaway', 'cozy cottage stays')),
     (10.8, 13.2, 'IMG_ROOM', 0, (.5, .5), 'lt', ('rest in comfort', 'warm, elegant rooms')),
-    (13.2, 15.0, 'C0163', 2, (.5, .5), 'chapter', ('31.12', "new year's eve")),
+    (13.2, 15.0, 'C0163', 2, (.5, .5), 'chapter', ('31.12', 'the party night')),
     (15.0, 18.0, 'POOL_NEW', 0, (.5, .5), 'lt', ('31.12', 'pool party')),
     (18.0, 21.0, 'C0236', 0, (.40, .52), 'lt_top', ('31.12', 'live band & dj')),
     (21.0, 23.4, 'C0252', 1.3, (.40, .44), 'none', None),
     (23.4, 26.4, 'BUFFET', 0, (.5, .5), 'food', None),
     (26.4, 28.2, 'VID20250719211231', 0, (.5, .5), 'food', None),
     (28.2, 30.6, 'C0165', 8.0, (.60, .70), 'lt', ('31.12', 'cake cutting & fireworks')),
-    (30.6, 31.8, 'C0171', 4.0, (.5, .5), 'cd', '3'),
-    (31.8, 33.0, 'dji_fly_20260505_214014', 1.0, (.5, .5), 'cd', '2'),
-    (33.0, 34.2, 'C0163', 4.0, (.5, .5), 'cd', '1'),
+    (30.6, 31.8, 'C0171', 4.0, (.5, .5), 'cd', 'music'),
+    (31.8, 33.0, 'dji_fly_20260505_214014', 1.0, (.5, .5), 'cd', 'lights'),
+    (33.0, 34.2, 'C0163', 4.0, (.5, .5), 'cd', 'celebration'),
     (34.2, 37.8, 'dji_fly_20260505_213416', 4.0, (.5, .5), 'celeb', None),
-    (37.8, 39.6, 'C0133', 0.5, (.5, .5), 'chapter', ('01.01', "new year's day")),
+    (37.8, 39.6, 'C0133', 0.5, (.5, .5), 'chapter', ('01.01', 'a day of culture')),
     (39.6, 42.0, 'C0083', 0, (.30, .46), 'lt', ('01.01', 'tribal dance')),
     (42.0, 44.4, 'C0133', 2.0, (.40, .50), 'lt', ('01.01', 'chhau performance')),
     (44.4, TOTAL, 'C0171', 1.0, (.45, .5), 'cta', None),
@@ -107,16 +108,13 @@ def logo(h):
 LOGO_BAR = logo(190); LOGO_BIG = logo(330)
 
 # ---------- static bars ----------
-def bars_layer():
-    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    d.rectangle((0, 0, W, VY), (8, 7, 6, 255)); d.rectangle((0, VY + VH, W, H), (8, 7, 6, 255))
-    return lay
-BARS = bars_layer()
-BAR_TOP = Image.new('RGBA', (W, VY), (0, 0, 0, 0)); put(BAR_TOP, LOGO_BAR, W / 2, VY / 2 + 8)
-BAR_BOT = Image.new('RGBA', (W, H - VY - VH), (0, 0, 0, 0))
-put(BAR_BOT, spaced('+91 99039 89950', f_phone, CREAM, 6, shadow=False), W / 2, 95)
-hline(BAR_BOT, W / 2, 152, 120, .8)
-put(BAR_BOT, spaced('PURULIA, WEST BENGAL  ·  THEDIVINEOASISRESORT.COM', f_caps_s, GOLD, 4, shadow=False), W / 2, 200)
+def grad(h, a0, a1):
+    g = np.zeros((h, W, 4), np.uint8); g[..., 3] = (np.linspace(a0, a1, h) ** 1.0).astype(np.uint8)[:, None]; return Image.fromarray(g)
+BAR_TOP = grad(380, 170, 0); put(BAR_TOP, LOGO_BAR, W / 2, 150)
+BAR_BOT = grad(420, 0, 215)
+put(BAR_BOT, spaced('+91 99039 89950', f_phone, CREAM, 6), W / 2, 255)
+hline(BAR_BOT, W / 2, 312, 120, .8)
+put(BAR_BOT, spaced('PURULIA, WEST BENGAL  ·  THEDIVINEOASISRESORT.COM', f_caps_s, GOLD, 4), W / 2, 358)
 # frame corner marks inside window (viewfinder feel)
 def corners(a):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); c = (255, 255, 255, int(150 * a)); m, L = 34, 46
@@ -172,25 +170,31 @@ def fireworks(t):
 
 # ---------- captions ----------
 def lower_third(base, lt, dur, l1, l2, top=False):
+    VY, VH = CY0, CH0
     a = ease((lt - .25) / .45) * ease((dur - lt) / .3)
     if a <= 0: return
     y = VY + (230 if top else VH - 230); slide = 40 * (1 - eout((lt - .25) / .7))
-    g = np.zeros((360, W, 4), np.uint8); g[..., 3] = (np.linspace(0, 150, 360) if not top else np.linspace(150, 0, 360)).astype(np.uint8)[:, None] * a
-    base.alpha_composite(Image.fromarray(g), (0, int(y - 180)))
+    if top:
+        g = np.zeros((int(y + 180), W, 4), np.uint8); g[..., 3] = (np.clip(np.linspace(1.6, 0, g.shape[0]), 0, 1) * 150 * a).astype(np.uint8)[:, None]
+        base.alpha_composite(Image.fromarray(g), (0, 0))
+    else:
+        h0 = int(y - 220); g = np.zeros((H - h0, W, 4), np.uint8); g[..., 3] = (np.clip(np.linspace(0, 2.2, H - h0), 0, 1) ** 1.5 * 150 * a).astype(np.uint8)[:, None]
+        base.alpha_composite(Image.fromarray(g), (0, h0))
     put(base, spaced(l1.upper(), f_caps, GOLD, 12), W / 2, y - 62 + slide * .5, a)
     hline(base, W / 2, y - 22, 80 * eout((lt - .3) / .6), a)
     put(base, txt(l2, f_it if len(l2) < 18 else f_it_m, CREAM), W / 2 + slide, y + 40, a)
 
 def backdrop(base, cy, rx, ry, a):
     if a <= 0: return
-    y, x = np.mgrid[0:VH, 0:W]; r = np.sqrt(((x - W / 2) / rx) ** 2 + ((y - cy) / ry) ** 2)
-    b = np.zeros((VH, W, 4), np.uint8); b[..., 3] = (np.clip(1 - r, 0, 1) ** 1.2 * 190 * a).astype(np.uint8)
-    base.alpha_composite(Image.fromarray(b), (0, VY))
+    y, x = np.mgrid[0:H, 0:W]; r = np.sqrt(((x - W / 2) / rx) ** 2 + ((y - cy - CY0) / ry) ** 2)
+    b = np.zeros((H, W, 4), np.uint8); b[..., 3] = (np.clip(1 - r, 0, 1) ** 1.2 * 190 * a).astype(np.uint8)
+    base.alpha_composite(Image.fromarray(b), (0, 0))
 def caption(base, s, t):
+    VY, VH = CY0, CH0
     st, en, seg, ss, pos, kind, cap = s; lt = t - st; dur = en - st
     if kind == 'intro': backdrop(base, VH / 2, 700, 330, ease((lt - .6) / .6) * ease((dur - lt) / .35))
     if kind == 'title': backdrop(base, 680, 720, 420, ease(lt / .5) * ease((dur - lt) / .35))
-    if kind == 'celeb': backdrop(base, 700, 700, 380, ease(lt / .4) * ease((dur - lt) / .3) * .8)
+    if kind == 'celeb': backdrop(base, 670, 720, 420, ease(lt / .4) * ease((dur - lt) / .3) * .8)
     if kind == 'intro':
         a = ease((lt - .8) / .6) * ease((dur - lt) / .35)
         put(base, spaced('THE DIVINE OASIS RESORT', f_caps_b, CREAM, 14), W / 2, VY + VH / 2 - 40, a)
@@ -208,8 +212,8 @@ def caption(base, s, t):
     elif kind == 'food':
         A, B = 23.4, 28.2; a = ease((t - A - .25) / .45) * ease((B - t) / .3)
         y = VY + VH - 260
-        g = np.zeros((420, W, 4), np.uint8); g[..., 3] = (np.linspace(0, 160, 420) * a).astype(np.uint8)[:, None]
-        base.alpha_composite(Image.fromarray(g), (0, int(y - 200)))
+        h0 = int(y - 260); g = np.zeros((H - h0, W, 4), np.uint8); g[..., 3] = (np.clip(np.linspace(0, 2.2, H - h0), 0, 1) ** 1.5 * 160 * a).astype(np.uint8)[:, None]
+        base.alpha_composite(Image.fromarray(g), (0, h0))
         put(base, spaced('ALL MEALS INCLUDED', f_caps, GOLD, 12), W / 2, y - 80, a)
         put(base, txt('breakfast · snack · dinner', f_it_m, CREAM), W / 2, y, a)
         put(base, spaced('LUNCH À LA CARTE', f_caps_s, CREAM, 10), W / 2, y + 80, a * ease((t - A - .8) / .4))
@@ -221,13 +225,15 @@ def caption(base, s, t):
         put(base, txt(sub, f_it_m, GOLD), W / 2, VY + VH / 2 + 180, a * ease((lt - .35) / .4))
     elif kind == 'cd':
         e = eback(lt / .35); a = ease(lt / .08) * ease((dur - lt) / .15)
-        put(base, txt(cap, f_cd, CREAM, glow=(255, 200, 120, 160)), W / 2, VY + VH / 2 - 30, a, 1.35 - .35 * e)
-        put(base, spaced('COUNTING DOWN TO 2027', f_caps, GOLD, 12), W / 2, VY + VH - 170, 1.0)
+        backdrop(base, VH / 2, 640, 260, .8)
+        put(base, txt(cap, font('corm_it.ttf', 190 if len(cap) < 8 else 150), CREAM, glow=(255, 200, 120, 150)), W / 2, VY + VH / 2 - 20, a, 1.3 - .3 * e)
+        put(base, spaced('THE PARTY STARTS HERE', f_caps, GOLD, 12), W / 2, VY + VH - 170, 1.0)
     elif kind == 'celeb':
         a = ease((lt - .15) / .4) * ease((dur - lt) / .3); e = eout((lt - .15) / .8)
-        put(base, txt('happy new year', f_it, CREAM, glow=(255, 190, 110, 120)), W / 2, VY + 520, a)
-        put(base, txt('2027', f_year, GOLD, glow=(255, 190, 110, 170)), W / 2, VY + 720, a, 1.15 - .15 * e)
-        put(base, spaced('FROM THE DIVINE OASIS RESORT', f_caps_s, CREAM, 10), W / 2, VY + 900, ease((lt - .9) / .5) * a)
+        put(base, spaced("YOU'RE INVITED", f_caps, GOLD, 14), W / 2, VY + 430, a)
+        put(base, txt('welcome to', f_it, CREAM, glow=(255, 190, 110, 120)), W / 2, VY + 540, a)
+        put(base, txt('the party', font('dmserif.ttf', 220), GOLD, glow=(255, 190, 110, 170)), W / 2, VY + 720, a, 1.15 - .15 * e)
+        put(base, spaced('AT THE DIVINE OASIS RESORT', f_caps_s, CREAM, 10), W / 2, VY + 900, ease((lt - .9) / .5) * a)
     elif kind == 'cta':
         def ap(d0): return ease((lt - d0) / .5)
         put(base, LOGO_BIG, W / 2, VY + 260, ap(.1))
@@ -281,15 +287,11 @@ def frame(t):
         win = Image.new('RGBA', (W, H), (0, 0, 0, 0)); win.paste(fw.crop((0, VY, W, VY + VH)), (0, VY)); full.alpha_composite(win)
     caption(full, s, t)
     if s[5] not in ('cta', 'chapter'): full.alpha_composite(CORNERS) if t > 0.6 else None
-    # bars: slide in during the first 0.9s (from full-frame to letterbox)
-    e = eout(t / 0.9)
-    off = int(VY * (1 - e))
-    full.alpha_composite(BARS.crop((0, 0, W, VY)), (0, -off))
-    full.alpha_composite(BARS.crop((0, VY + VH, W, H)), (0, VY + VH + off))
-    ba = ease((t - 0.9) / 0.6)
+    # top logo + bottom contact overlays (hidden on the end card, which has its own)
+    ba = ease((t - 0.9) / 0.6) * ease((44.4 - t) / 0.3)
     if ba > 0:
         bt = BAR_TOP.copy(); bt.putalpha(bt.split()[3].point(lambda x: int(x * ba))); full.alpha_composite(bt, (0, 0))
-        bb = BAR_BOT.copy(); bb.putalpha(bb.split()[3].point(lambda x: int(x * ba))); full.alpha_composite(bb, (0, VY + VH))
+        bb = BAR_BOT.copy(); bb.putalpha(bb.split()[3].point(lambda x: int(x * ba))); full.alpha_composite(bb, (0, H - BAR_BOT.height))
     # fade from / to black
     fade = min(ease(t / 0.4), ease((TOTAL - t) / 0.6))
     if fade < 1: full = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), full, fade)
@@ -301,7 +303,7 @@ if PREV:
 else:
     nfr = int(round(TOTAL * FPS))
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                            '-i', O + '/music_cine.wav', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p',
+                            '-i', O + '/music_cine.wav', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p',
                             '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     for i in range(nfr):
         enc.stdin.write(frame(i / FPS).tobytes())
