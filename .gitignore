@@ -33,3 +33,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Python bytecode caches (after the skills re-include so it wins)
+__pycache__/
+*.pyc
