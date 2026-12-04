@@ -25,6 +25,14 @@ This repo is a video editing workspace for Claude Code on the web. The skills in
 - **For non-English text** (Bengali, Hindi and so on), render one test frame and show it to the user before the full render. Check that the script shapes correctly and no characters show as boxes. The Noto fonts are installed for this.
   - Known issue: with this FFmpeg build (6.1), `ffmpeg-skill`'s `caption.py` (the `subtitles` filter) mis-shapes Indic scripts. For example, বছরের renders as বছররে. For Bengali or Hindi captions, convert the SRT to ASS, set the font to `Noto Sans Bengali` / `Noto Sans Devanagari`, and burn it with `-vf "ass=subs.ass:shaping=complex"`. That renders correctly.
 
+## Clients
+
+`clients/POP_Agency_Client_Register.md` is the agency's client register. It holds each client's contact details, logo notes, standard format, creative direction and campaign history.
+
+- Before making any creative, read that client's entry. Take phone numbers, addresses, websites and handles from there, and never reuse one client's details for another.
+- Treat campaigns in the register as historical briefs. Confirm dates, prices and offers against the latest brief before publishing.
+- If the user gives newer details, update the register: note the client, the field, the date and the source. Don't silently overwrite conflicting details.
+
 ## Housekeeping
 
 - Put footage in `footage/` and renders in `renders/`. Both are git-ignored, as are all video and audio files outside `.claude/skills/`. The cloud container is temporary, so deliver finished files to the user rather than relying on the container.
