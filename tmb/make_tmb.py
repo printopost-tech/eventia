@@ -28,7 +28,17 @@ def plane(d,cx,cy,s,col):  # simple plane glyph
 # header: logo on a white luggage-tag (top-left) + contact ticket low
 hd=Image.new('RGBA',(W,H),(0,0,0,0))
 lw=300; lg=logo.resize((lw,lw*logo.height//logo.width),Image.LANCZOS)
-box=(70,170,70+lw+60,170+lg.height+40); shadow(hd,box,22); d=ImageDraw.Draw(hd); d.rounded_rectangle(box,radius=22,fill=WHITE+(250,)); hd.alpha_composite(lg,(100,190))
+lw=380; lg=logo.resize((lw,lw*logo.height//logo.width),Image.LANCZOS); lx,ly=(W-lw)//2,170
+# tagline blue -> white (recolouring allowed per register); soft dark shadow, no box
+px=lg.load()
+for yy in range(lg.height):
+    for xx in range(lg.width):
+        r_,g_,b_,a_=px[xx,yy]
+        if a_ and b_>r_+30: px[xx,yy]=(255,255,255,a_)
+sh=Image.new('RGBA',lg.size,(0,0,0,0)); sh.putalpha(lg.getchannel('A').point(lambda v:int(v*0.75)))
+gl=Image.new('RGBA',(W,H),(0,0,0,0)); gl.alpha_composite(sh,(lx,ly+3)); gl=gl.filter(ImageFilter.GaussianBlur(7))
+hd.alpha_composite(gl)
+hd.alpha_composite(lg,(lx,ly))
 cb=(70,1540,1010,1680); d=ticket(hd,cb,stub=130)
 plane(d,135,1610,64,WHITE)
 d.text((235,1556),'BOOK NOW · CALL / WHATSAPP',font=f(JM,24),fill=GREY)
