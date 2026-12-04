@@ -36,6 +36,18 @@ The original confirmed register contained 12 clients (entries 1–12). Palson Pa
 - Make the CTA and price easy to locate. Avoid repeated information and unsupported claims.
 - Campaigns below are historical briefs, not confirmation that offers remain available.
 
+## Reel styles (one per client, keep consistent)
+
+Each client keeps one reel style so their reels are recognisable and no two clients look alike. Reuse the client's style for every new reel; do not borrow another client's. (Added 2026-12-04 at the user's request.)
+
+| Client | Style name | Fonts | Colours | Layout signature |
+|---|---|---|---|---|
+| BMK | Editorial Luxury | Playfair Display italic + Montserrat caps | Navy, cream, beige, gold | Centred serif captions, logo + name centred at top, navy end card with gold phone pill |
+| MAT | Ocean Editorial | Playfair Display Bold + Montserrat ExtraBold | Deep teal, white, sand | Centred captions mid-frame, logo top centre, teal phone pill on dark-teal end card |
+| Monmajhi | Travel Journal | Cinzel Bold caps + Lora/Noto Serif italic + Poppins | Forest green, cream, maroon, gold | Round badge top-left with name, left-aligned captions with gold bar and maroon date tag, cream contact strip low, cream paper end card with gold double frame |
+| Ranar Special | Bold Adventure (assigned; current Arunachal reel predates it) | Archivo / Montserrat ExtraBold caps | Charcoal, white, saffron orange | Large block-caps captions, logo top-left, number low |
+| HEU | Sunny Postcard (assigned; current Kashmir reel predates it) | Pacifico script + Poppins | White, red, sunset orange, sea blue | Logo on white card, script captions, white end card |
+
 ## 1. BMK — M/S Bhuvan Mohan Kar Marble and Tiles
 
 - **Alias:** BMK / Bhuvan Mohankar Marble Tiles.
