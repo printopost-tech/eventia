@@ -80,7 +80,7 @@ n0=len(CL)
 ov=[('hdr.png',None)]
 ins+=['-loop','1','-t',str(DUR),'-i',O+'hdr.png','-loop','1','-t',str(DUR),'-i',O+'intro.png']
 for i in range(3): ins+=['-loop','1','-t',str(DUR),'-i',O+f'ch{i}.png']
-ins+=['-loop','1','-t',str(DUR),'-i',O+'end.png','-i',R+'/footage/ib/v2.mp4']
+ins+=['-loop','1','-t',str(DUR),'-i',O+'end.png','-i',T+'music_final.wav']
 fc.append(f'[{n0}]format=rgba,fade=in:st=0.6:d=0.8:alpha=1,fade=out:st={END}:d=0.4:alpha=1[h]')
 fc.append(f'[{n0+1}]format=rgba,fade=in:st=0.2:d=0.7:alpha=1,fade=out:st=2.2:d=0.5:alpha=1[it]')
 fc.append(f"[{last}][h]overlay=0:0[o0];[o0][it]overlay=0:0:enable='lt(t,2.8)'[o1]"); last='o1'
@@ -90,7 +90,9 @@ for i,(a,b) in enumerate(win):
 fc.append(f'[{n0+5}]format=rgba,fade=in:st={END}:d=0.8:alpha=1[e]')
 fc.append(f"[{last}][e]overlay=0:0:enable='gte(t,{END})',format=yuv420p,fade=out:st={DUR-0.6}:d=0.6[out]")
 # music: v2 track looped with a 1 s crossfade
-fc.append(f'[{n0+6}:a]asplit=2[m1][m2];[m1][m2]acrossfade=d=1.0,atrim=0:{DUR},afade=in:d=0.5,afade=out:st={DUR-2}:d=2[aout]')
+# music_final.wav: v2 track extended by a beat-matched splice (ffmpeg-skill cut.py --segments 0-14.222,6.095-16.7),
+# then afade in 0.4 s, qsin fade-out over the last 3.3 s and a light aecho tail so it rings out with the picture
+fc.append(f'[{n0+6}:a]atrim=0:{DUR},asetpts=PTS-STARTPTS[aout]')
 subprocess.run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fc),'-map','[out]','-map','[aout]','-t',str(DUR),
   '-c:v','libx264','-crf','19','-preset','medium','-maxrate','10M','-bufsize','20M','-c:a','aac','-b:a','192k','-ar','48000',
   '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',T+'IB_raw.mp4'],check=True)
