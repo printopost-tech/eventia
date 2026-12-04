@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "OutfitB"; src: url("assets/Outfit-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "OutfitR"; src: url("assets/Outfit-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "InterXL"; src: url("assets/Inter-ExtraLight.otf"); font-weight: 200; }
+      :root { --blue: #0057ff; --deep: #071233; --ice: #b9c9ff; --white: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #bg { background: radial-gradient(ellipse 1100px 1500px at 50% 46%, #0a2a8a 0%, #071a55 45%, #050d2b 100%); }
+      .orb { position: absolute; border-radius: 50%; }
+      #orbA { width: 900px; height: 900px; left: -260px; top: 260px; background: radial-gradient(circle, rgba(0, 87, 255, 0.55) 0%, rgba(0, 87, 255, 0) 70%); }
+      #orbB { width: 760px; height: 760px; left: 520px; top: 1020px; background: radial-gradient(circle, rgba(90, 140, 255, 0.35) 0%, rgba(90, 140, 255, 0) 70%); }
+      #frame { position: absolute; left: 60px; top: 60px; width: 960px; height: 1800px; border: 1px solid rgba(185, 201, 255, 0.16); border-radius: 36px; }
+      #lead { position: absolute; left: 150px; top: 820px; font-family: "InterXL"; font-weight: 200; font-size: 64px; color: var(--ice); letter-spacing: 0.01em; }
+      #mask { position: absolute; left: 150px; top: 905px; width: 800px; height: 170px; overflow: hidden; }
+      .w { position: absolute; left: 0; top: 0; width: 800px; font-family: "OutfitB"; font-weight: 700; font-size: 72px; line-height: 1.08; color: var(--white); opacity: 0; }
+      #bar { position: absolute; left: 150px; top: 790px; width: 64px; height: 4px; background: var(--blue); border-radius: 2px; }
+      #logo { position: absolute; left: 260px; top: 430px; width: 560px; }
+      .end { position: absolute; left: 0; width: 1080px; text-align: center; }
+      #endTag { top: 940px; font-family: "InterXL"; font-weight: 200; font-size: 46px; color: var(--ice); }
+      #endSvc { top: 1015px; font-family: "OutfitR"; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); }
+      #endPhoneWrap { top: 1068px; }
+      #endPhone { display: inline-block; padding: 16px 48px; border-radius: 80px; background: var(--white); color: #0040c8; font-family: "OutfitB"; font-weight: 700; font-size: 50px; }
+      #endWeb { top: 1180px; font-family: "OutfitR"; font-size: 38px; color: var(--white); letter-spacing: 0.04em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.3" data-width="1080" data-height="1920">
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="15.3" data-track-index="9"></audio>
+
+      <div id="bgLayer" class="clip layer" data-start="0" data-duration="15.3" data-track-index="0">
+        <div id="bg" class="layer"></div>
+        <div id="orbA" class="orb"></div>
+        <div id="orbB" class="orb"></div>
+        <div id="frame"></div>
+      </div>
+
+      <div id="type" class="clip layer" data-start="0" data-duration="11.2" data-track-index="1">
+        <div id="bar"></div>
+        <div id="lead">as an agency</div>
+        <div id="mask">
+          <div class="w" id="w0">we do nothing.....</div>
+          <div class="w" id="w1">social media<br />marketing</div>
+          <div class="w" id="w2">brand strategy</div>
+          <div class="w" id="w3">design</div>
+          <div class="w" id="w4">reels &amp; video</div>
+          <div class="w" id="w5">marketing</div>
+          <div class="w" id="w6">website design /<br />development</div>
+          <div class="w" id="w7">and nothing more.</div>
+        </div>
+      </div>
+
+      <div id="endL" class="clip layer" data-start="11.2" data-duration="4.1" data-track-index="2">
+        <img id="logo" src="assets/pop_logo.png" alt="POP Media logo" />
+        <div id="endTag" class="end">we make brands pop.</div>
+        <div id="endSvc" class="end">Social · Design · Video · Web</div>
+        <div id="endPhoneWrap" class="end"><span id="endPhone">+91 93328 01110</span></div>
+        <div id="endWeb" class="end">printopost.com</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // ambient drift of the light orbs for the whole piece
+      tl.fromTo("#orbA", { x: 0, y: 0 }, { x: 220, y: -120, duration: 15.3, ease: "sine.inOut" }, 0);
+      tl.fromTo("#orbB", { x: 0, y: 0 }, { x: -260, y: -180, duration: 15.3, ease: "sine.inOut" }, 0);
+      tl.fromTo("#frame", { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0.1);
+
+      // lead line
+      tl.fromTo("#bar", { scaleX: 0.3, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "power3.out" }, 0);
+      tl.fromTo("#lead", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.01 }, 0);
+
+      // rolling words on the beat (timings from the reference reel)
+      const T = [1.3, 2.2, 3.3, 4.4, 5.4, 6.3, 7.2, 8.4];
+      T.forEach((t, i) => {
+        tl.fromTo("#w" + i, { opacity: 1, yPercent: 105 }, { yPercent: 0, duration: 0.42, ease: "power4.out", immediateRender: false }, t - 0.05);
+        if (i < T.length - 1) { tl.to("#w" + i, { yPercent: -105, duration: 0.38, ease: "power4.in" }, T[i + 1] - 0.33); tl.set("#w" + i, { opacity: 0 }, T[i + 1] + 0.06); }
+      });
+      // hold the punchline, then clear
+      tl.to(["#lead", "#bar"], { opacity: 0, duration: 0.5, ease: "power2.in" }, 10.55);
+      tl.to("#w7", { yPercent: -105, duration: 0.45, ease: "power4.in" }, 10.6); tl.set("#w7", { opacity: 0 }, 11.1);
+
+      // logo reveal + details
+      tl.fromTo("#logo", { opacity: 0, scale: 0.82, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: "back.out(1.5)" }, 11.35);
+      tl.fromTo("#endTag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 11.9);
+      tl.fromTo("#endSvc", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 12.15);
+      tl.fromTo("#endPhone", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 12.4);
+      tl.fromTo("#endWeb", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 12.65);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
