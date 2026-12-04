@@ -1,0 +1,7 @@
+{
+  "env": {
+    "WATCH_ENGINE": "local",
+    "WATCH_WHISPER_BACKEND": "none",
+    "HYPERFRAMES_NO_TELEMETRY": "1"
+  }
+}

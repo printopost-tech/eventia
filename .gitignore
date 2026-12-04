@@ -1,1 +1,35 @@
 __pycache__/
+
+# ---- Video workspace: footage and renders stay out of git ----
+# (files committed before this rule stay tracked; see CLAUDE.md)
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.avi
+*.webm
+*.mts
+*.m2ts
+*.mxf
+*.3gp
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.aiff
+*.braw
+*.r3d
+footage/
+renders/
+out/
+edit/
+.hyperframes/
+node_modules/
+# Vendored skill assets are part of the skills, not footage
+!.claude/skills/**
+
+# ---- Secrets: never commit API keys ----
+.env
+.env.*
+!.env.example
