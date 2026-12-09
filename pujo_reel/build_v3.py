@@ -170,8 +170,8 @@ def main(old, new, keepf, out, work):
     ov = work / "overlays"
     subprocess.run([sys.executable, str(HERE / "overlays.py"), str(ov), "v3"], check=True)
     music = work / "music.wav"
-    subprocess.run([sys.executable, str(HERE / "music.py"), str(music), f"{total / FPS:.3f}",
-                    "tour:2,5,7,12,15,18:21"], check=True)
+    subprocess.run([sys.executable, str(HERE / "music_v3.py"), str(music), f"{total / FPS:.3f}",
+                    "2,5,7,12,15,18", "21"], check=True)
 
     windows, f = [], 0
     for section, *_, n in EDL:
