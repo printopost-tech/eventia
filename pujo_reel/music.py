@@ -11,7 +11,7 @@ Sections follow the edit (bar = 2.1333 s):
   bar  6    16th-note dhak roll, crescendo   (second fast montage)
   bars 7-9  gong hit, drone + melody, fade   (CTA end card)
 
-Usage: python3 music.py OUT.wav [SECONDS] [v1|tour]
+Usage: python3 music.py OUT.wav [SECONDS] [v1|tour|tour:CHAPTER_BARS:END_BAR]
 """
 import sys
 import wave
@@ -293,5 +293,13 @@ if __name__ == "__main__":
     out = sys.argv[1]
     seconds = float(sys.argv[2]) if len(sys.argv) > 2 else 10 * BAR
     variant = sys.argv[3] if len(sys.argv) > 3 else "v1"
-    save(out, build_tour(seconds) if variant == "tour" else build(seconds))
+    if variant.startswith("tour"):
+        # "tour" = V2 defaults; "tour:2,5,7:21" = chapter-change bars, then the outro bar
+        parts = variant.split(":")
+        kw = {}
+        if len(parts) == 3:
+            kw = dict(chapter_bars=tuple(int(x) for x in parts[1].split(",")), end_bar=int(parts[2]))
+        save(out, build_tour(seconds, **kw))
+    else:
+        save(out, build(seconds))
     print(f"wrote {out} ({seconds:.2f}s, {BPM} BPM)")

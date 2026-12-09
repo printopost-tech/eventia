@@ -6,7 +6,7 @@ States (one PNG each, swapped in on hard cuts by build.py):
   help_1..3   logo + "How Eventia can help you" + one benefit card (1/3, 2/3, 3/3)
   cta.png     end card: headline, "Reach out to us for such packages", BOOK NOW, phone
 
-Usage: python3 overlays.py OUT_DIR [v1|tour]
+Usage: python3 overlays.py OUT_DIR [v1|tour|v3]
   tour: title, ch_1..5 (tour-story chapter cards), cta
 """
 import sys
@@ -254,13 +254,24 @@ CHAPTERS = [
 ]
 
 
-def main_tour(out):
+# V3 (longer tour story): six chapters, incl. a pandal gallery
+CHAPTERS_V3 = [
+    ("directions_bus", "Meet & board", "we gather, we board, we go"),
+    ("airline_seat_recline_normal", "On the road", "comfy bus ride, snacks on board"),
+    ("tour", "Guided pandal hopping", "led by our tour guide"),
+    ("restaurant", "Rajbari & Mahabhog", "heritage visit + traditional lunch"),
+    ("temple_hindu", "Pandals to remember", "themes, idols & lights across Kolkata"),
+    ("photo_camera", "Memories made", "happy faces, all day long"),
+]
+
+
+def main_tour(out, chapters=CHAPTERS):
     c = layer(); top_block(c, "title"); c.save(out / "title.png")
-    for i, (icon, title, sub) in enumerate(CHAPTERS):
+    for i, (icon, title, sub) in enumerate(chapters):
         c = layer()
         top_block(c, "tour")
         scrim(c, [(0, 0), (1150, 0), (1380, 0.45), (1620, 0.45), (1800, 0)])
-        card(c, 1330, icon, title, sub, i, len(CHAPTERS))
+        card(c, 1330, icon, title, sub, i, len(chapters))
         c.save(out / f"ch_{i + 1}.png")
     c = layer(); cta(c); c.save(out / "cta.png")
 
@@ -268,8 +279,8 @@ def main_tour(out):
 def main(out_dir, variant="v1"):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    if variant == "tour":
-        main_tour(out)
+    if variant in ("tour", "v3"):
+        main_tour(out, CHAPTERS_V3 if variant == "v3" else CHAPTERS)
         print("overlays ->", out)
         return
     c = layer(); top_block(c, "title"); c.save(out / "title.png")
