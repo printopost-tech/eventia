@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* POP house style "Pop Kinetic" (Outfit Bold + Inter ExtraLight), blue-led version */
+      @font-face { font-family: "OutfitB"; src: url("assets/Outfit-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "OutfitR"; src: url("assets/Outfit-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "InterXL"; src: url("assets/Inter-ExtraLight.otf"); font-weight: 200; }
+      :root { --blue: #0057ff; --deep: #0035b8; --ink: #061a5c; --white: #ffffff; --ice: #d6e2ff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--blue); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #bg { background: radial-gradient(ellipse 1200px 1600px at 50% 40%, #1f6bff 0%, #0057ff 45%, #003fd0 100%); }
+      .blob { position: absolute; border-radius: 48% 52% 61% 39% / 45% 38% 62% 55%; background: rgba(255, 255, 255, 0.10); }
+      #blobA { width: 760px; height: 700px; left: -300px; top: 180px; }
+      #blobB { width: 620px; height: 680px; left: 640px; top: 1180px; border-radius: 58% 42% 37% 63% / 52% 61% 39% 48%; background: rgba(6, 26, 92, 0.22); }
+      #blobC { width: 300px; height: 300px; left: 760px; top: 250px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); }
+      .t { position: absolute; left: 150px; width: 800px; color: var(--white); }
+      .big { font-family: "OutfitB"; font-weight: 700; font-size: 100px; line-height: 1.04; letter-spacing: -0.01em; }
+      .thin { font-family: "InterXL"; font-weight: 200; font-size: 68px; line-height: 1.1; color: var(--ice); }
+      .pill { display: inline-block; background: var(--white); color: var(--blue); padding: 6px 34px 14px; border-radius: 80px; }
+      #mark { position: absolute; left: 150px; top: 300px; width: 150px; }
+      #rollMask { position: absolute; left: 150px; top: 990px; width: 800px; height: 150px; overflow: hidden; }
+      .w { position: absolute; left: 0; top: 0; font-family: "OutfitB"; font-weight: 700; font-size: 128px; line-height: 1.1; color: var(--white); opacity: 0; }
+      #flash { background: var(--white); opacity: 0; }
+      #popWord { position: absolute; left: 0; width: 1080px; top: 760px; text-align: center; font-family: "OutfitB"; font-weight: 700; font-size: 196px; color: var(--blue); }
+      #popSub { position: absolute; left: 0; width: 1080px; top: 1060px; text-align: center; font-family: "InterXL"; font-weight: 200; font-size: 56px; color: var(--ink); }
+      .ring { position: absolute; left: 340px; top: 690px; width: 400px; height: 400px; border-radius: 50%; border: 6px solid var(--blue); }
+      #logo { position: absolute; left: 290px; top: 420px; width: 500px; }
+      .end { position: absolute; left: 0; width: 1080px; text-align: center; }
+      #endTag { top: 900px; font-family: "InterXL"; font-weight: 200; font-size: 56px; color: var(--ice); }
+      #endSvc { top: 990px; font-family: "OutfitR"; font-size: 30px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); }
+      #endPhoneWrap { top: 1060px; }
+      #endPhone { display: inline-block; padding: 16px 48px; border-radius: 80px; background: var(--white); color: var(--blue); font-family: "OutfitB"; font-weight: 700; font-size: 54px; }
+      #endWeb { top: 1180px; font-family: "OutfitR"; font-size: 40px; color: var(--white); letter-spacing: 0.03em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.3" data-width="1080" data-height="1920">
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="27.3" data-track-index="9"></audio>
+
+      <div id="bgLayer" class="clip layer" data-start="0" data-duration="27.3" data-track-index="0">
+        <div id="bg" class="layer"></div>
+        <div id="blobA" class="blob"></div>
+        <div id="blobB" class="blob"></div>
+        <div id="blobC" class="blob"></div>
+      </div>
+
+      <!-- small POP mark top-left through the statements -->
+      <div id="markL" class="clip layer" data-start="0" data-duration="19.29" data-track-index="1"><img id="mark" src="assets/pop_logo.png" alt="POP Media" /></div>
+
+      <!-- bar 0-1 -->
+      <div id="s1" class="clip layer" data-start="0" data-duration="2.14" data-track-index="2">
+        <div class="t big" style="top: 840px"><span id="s1a">Every brand</span><br /><span id="s1b">posts.</span></div>
+      </div>
+      <div id="s2" class="clip layer" data-start="2.14" data-duration="2.15" data-track-index="2">
+        <div class="t thin" id="s2a" style="top: 860px">Few get</div>
+        <div class="t big" id="s2b" style="top: 950px">remembered.</div>
+      </div>
+      <!-- bar 2-3 -->
+      <div id="s3" class="clip layer" data-start="4.29" data-duration="2.14" data-track-index="2">
+        <div class="t big" id="s3a" style="top: 840px">More posts</div>
+        <div class="t thin" id="s3b" style="top: 975px">isn't more growth.</div>
+      </div>
+      <div id="s4" class="clip layer" data-start="6.43" data-duration="2.14" data-track-index="2">
+        <div class="t big" id="s4a" style="top: 840px">More likes</div>
+        <div class="t thin" id="s4b" style="top: 975px">isn't more sales.</div>
+      </div>
+      <!-- bar 4-5 -->
+      <div id="s5" class="clip layer" data-start="8.57" data-duration="4.29" data-track-index="2">
+        <div class="t thin" id="s5a" style="top: 820px">Growth needs</div>
+        <div class="t big" id="s5b" style="top: 915px"><span class="pill">a system.</span></div>
+      </div>
+      <!-- bar 6-7: one service per beat -->
+      <div id="s6" class="clip layer" data-start="12.86" data-duration="4.28" data-track-index="2">
+        <div class="t thin" id="s6a" style="top: 900px">We build it with</div>
+        <div id="rollMask">
+          <div class="w" id="w0">strategy</div>
+          <div class="w" id="w1">social</div>
+          <div class="w" id="w2">design</div>
+          <div class="w" id="w3">reels</div>
+          <div class="w" id="w4">ads</div>
+          <div class="w" id="w5">websites</div>
+          <div class="w" id="w6">results.</div>
+        </div>
+      </div>
+      <!-- bar 8: breath -->
+      <div id="s7" class="clip layer" data-start="17.14" data-duration="2.15" data-track-index="2">
+        <div class="t thin" id="s7a" style="top: 840px">So your brand</div>
+        <div class="t big" id="s7b" style="top: 930px">doesn't just post.</div>
+      </div>
+      <!-- bar 9: the hit -->
+      <div id="s8" class="clip layer" data-start="19.29" data-duration="2.24" data-track-index="3">
+        <div id="flash" class="layer"></div>
+        <div class="ring" id="ring1"></div>
+        <div class="ring" id="ring2"></div>
+        <div id="popWord">It POPs.</div>
+        <div id="popSub">that's the whole point.</div>
+      </div>
+      <!-- bars 10-11: sign-off -->
+      <div id="s9" class="clip layer" data-start="21.43" data-duration="5.87" data-track-index="4">
+        <img id="logo" src="assets/pop_logo.png" alt="POP Media logo" />
+        <div id="endTag" class="end">we make brands pop.</div>
+        <div id="endSvc" class="end">Social · Design · Video · Web</div>
+        <div id="endPhoneWrap" class="end"><span id="endPhone">+91 93328 01110</span></div>
+        <div id="endWeb" class="end">printopost.com</div>
+      </div>
+    </div>
+    <script>
+      const B = 60 / 112, BAR = 4 * B;
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, at, d = 0.45, y = 60) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power4.out" }, at);
+      const drop = (sel, at, d = 0.22) => tl.to(sel, { opacity: 0, y: -40, duration: d, ease: "power2.in" }, at);
+
+      // ambient drift
+      tl.fromTo("#blobA", { x: 0, y: 0, scale: 1 }, { x: 160, y: 120, scale: 1.08, duration: 27.3, ease: "sine.inOut" }, 0);
+      tl.fromTo("#blobB", { x: 0, y: 0, scale: 1 }, { x: -220, y: -160, scale: 1.1, duration: 27.3, ease: "sine.inOut" }, 0);
+      tl.fromTo("#blobC", { x: 0, y: 0 }, { x: -120, y: 90, duration: 27.3, ease: "sine.inOut" }, 0);
+
+      // s1: visible on frame 0, second line lands on beat 2
+      tl.fromTo("#s1a", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo("#s1b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 2 * B);
+      tl.fromTo("#mark", { opacity: 0.85 }, { opacity: 0.85, duration: 0.01 }, 0);
+      drop(["#s1a", "#s1b"], BAR - 0.2);
+      // s2
+      rise("#s2a", BAR, 0.4, 30); rise("#s2b", BAR + B, 0.45); drop(["#s2a", "#s2b"], 2 * BAR - 0.2);
+      // s3 / s4
+      rise("#s3a", 2 * BAR, 0.4); rise("#s3b", 2 * BAR + B, 0.4, 30); drop(["#s3a", "#s3b"], 3 * BAR - 0.2);
+      rise("#s4a", 3 * BAR, 0.4); rise("#s4b", 3 * BAR + B, 0.4, 30); drop(["#s4a", "#s4b"], 4 * BAR - 0.2);
+      // s5
+      rise("#s5a", 4 * BAR, 0.45, 30);
+      tl.fromTo("#s5b", { opacity: 0, scale: 0.8, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 4 * BAR + 2 * B);
+      drop(["#s5a", "#s5b"], 6 * BAR - 0.22);
+      // s6: service words, one per beat
+      rise("#s6a", 6 * BAR, 0.35, 30);
+      for (let i = 0; i < 7; i++) {
+        const at = 6 * BAR + i * B;
+        tl.fromTo("#w" + i, { opacity: 1, yPercent: 105 }, { yPercent: 0, duration: 0.22, ease: "power4.out", immediateRender: false }, at);
+        if (i < 6) { tl.to("#w" + i, { yPercent: -105, duration: 0.2, ease: "power4.in" }, at + B - 0.2); tl.set("#w" + i, { opacity: 0 }, at + B + 0.02); }
+      }
+      drop(["#s6a", "#w6"], 8 * BAR - 0.22);
+      tl.set("#w6", { opacity: 0 }, 8 * BAR);
+      // s7: breath
+      rise("#s7a", 8 * BAR, 0.5, 30); rise("#s7b", 8 * BAR + B, 0.5); drop(["#s7a", "#s7b"], 9 * BAR - 0.15, 0.15);
+      tl.to("#mark", { opacity: 0, duration: 0.2 }, 9 * BAR - 0.2);
+      // s8: the hit
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.04 }, 9 * BAR - 0.02);
+      tl.fromTo("#popWord", { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2.2)" }, 9 * BAR);
+      tl.fromTo("#ring1", { scale: 0.4, opacity: 0.9 }, { scale: 3.2, opacity: 0, duration: 1.1, ease: "power2.out" }, 9 * BAR);
+      tl.fromTo("#ring2", { scale: 0.4, opacity: 0.7 }, { scale: 2.4, opacity: 0, duration: 1.1, ease: "power2.out" }, 9 * BAR + 0.15);
+      rise("#popSub", 9 * BAR + 0.7, 0.4, 20);
+      tl.to(["#popWord", "#popSub"], { opacity: 0, duration: 0.25 }, 10 * BAR - 0.3);
+      tl.to("#flash", { opacity: 0, duration: 0.35 }, 10 * BAR - 0.3);
+      // s9: sign-off
+      tl.fromTo("#logo", { opacity: 0, scale: 0.8, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.6)" }, 10 * BAR);
+      rise("#endTag", 10 * BAR + 2 * B, 0.5, 20);
+      rise("#endSvc", 10 * BAR + 3 * B, 0.5, 16);
+      tl.fromTo("#endPhone", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.7)" }, 11 * BAR);
+      rise("#endWeb", 11 * BAR + B, 0.5, 16);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
