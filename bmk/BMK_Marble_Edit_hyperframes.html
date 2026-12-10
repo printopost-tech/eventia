@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* BMK house style: Editorial Luxury (Playfair Display italic + Montserrat caps; navy, cream, beige, gold) */
+      :root { --navy: #101b31; --cream: #f6efe2; --beige: #e3d3b8; --gold: #d6b46e; --serif: "Playfair Display"; --sans: "Montserrat"; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      video.shot { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .fill { position: absolute; inset: 0; }
+      .center { position: absolute; left: 0; width: 1080px; text-align: center; }
+      .serif { font-family: var(--serif); color: var(--cream); }
+      .caps { font-family: var(--sans); font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--beige); }
+      .shadow { text-shadow: 0 3px 18px rgba(0, 0, 0, 0.6); }
+      .rule { position: absolute; left: 490px; width: 100px; height: 2px; background: var(--gold); }
+      /* the band hides the source's burned-in product names along the split line */
+      #band { position: absolute; left: 0; top: 790px; width: 1080px; height: 390px; background: linear-gradient(180deg, #101b31, #0c1426); }
+      .hair { position: absolute; left: 0; width: 1080px; height: 2px; background: var(--gold); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.6" data-width="1080" data-height="1920">
+      <video id="v0" class="clip shot" src="assets/base.mp4" muted data-start="0" data-duration="15.6" data-media-start="0" data-track-index="0"></video>
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="15.6" data-track-index="9"></audio>
+
+      <!-- persistent chrome: logo + name top, phone low, centre band -->
+      <div id="chrome" class="clip layer" data-start="0" data-duration="12.4" data-track-index="1" style="z-index: 3">
+        <div class="fill" style="background: linear-gradient(180deg, rgba(8,12,24,0.85) 0%, rgba(8,12,24,0.55) 15%, rgba(8,12,24,0) 26%, rgba(8,12,24,0) 74%, rgba(8,12,24,0.75) 100%)"></div>
+        <div id="hdr" class="center" style="top: 130px">
+          <img src="assets/bmk_logo.png" style="width: 150px; height: auto" alt="BMK logo" />
+          <div class="caps shadow" style="font-size: 28px; margin-top: 12px; color: var(--cream)">Bhuvan Mohan Kar</div>
+          <div class="caps shadow" style="font-size: 28px; margin-top: 6px; color: var(--beige); letter-spacing: 0.3em; text-shadow: 0 2px 10px rgba(0,0,0,0.9)">Marble &amp; Tiles</div>
+        </div>
+        <div id="band">
+          <div class="hair" style="top: 0"></div>
+          <div class="hair" style="bottom: 0"></div>
+          <div class="center caps" style="top: 50px; font-size: 28px; color: var(--gold); letter-spacing: 0.34em">The Marble Edit</div>
+          <div class="center caps" style="top: 300px; font-size: 28px; color: var(--beige); letter-spacing: 0.22em">Floors · Walls · Tabletops</div>
+        </div>
+        <div id="ftr" class="center" style="top: 1540px">
+          <div class="serif shadow" style="font-size: 44px; font-style: italic">Call for enquiries</div>
+          <div class="caps shadow" style="font-size: 40px; margin-top: 10px; color: var(--cream); letter-spacing: 0.12em; font-weight: 700">+91 81700 04995</div>
+        </div>
+      </div>
+
+      <!-- marble names, one per shot, inside the band -->
+      <div id="n1" class="clip layer" data-start="0" data-duration="3.8" data-track-index="2" style="z-index: 4"><div class="center serif nm" style="top: 905px; font-size: 104px; font-style: italic">Imperador</div></div>
+      <div id="n2" class="clip layer" data-start="3.8" data-duration="2.35" data-track-index="2" style="z-index: 4"><div class="center serif nm" style="top: 905px; font-size: 104px; font-style: italic">Travertino</div></div>
+      <div id="n3" class="clip layer" data-start="6.15" data-duration="3.23" data-track-index="2" style="z-index: 4"><div class="center serif nm" style="top: 905px; font-size: 104px; font-style: italic">Carrara</div></div>
+      <div id="n4" class="clip layer" data-start="9.38" data-duration="3.0" data-track-index="2" style="z-index: 4"><div class="center serif nm" style="top: 905px; font-size: 96px; font-style: italic">Guatemala Green</div></div>
+
+      <!-- end card over the held last frame -->
+      <div id="end" class="clip layer" data-start="12.0" data-duration="3.6" data-track-index="5" style="z-index: 8">
+        <div id="endShade" class="fill" style="background: linear-gradient(180deg, rgba(14,24,44,0.93) 0%, rgba(14,24,44,0.97) 38%, rgba(14,24,44,0.97) 66%, rgba(14,24,44,0.95) 100%)"><div style="position:absolute;left:0;top:770px;width:1080px;height:430px;background:linear-gradient(180deg,rgba(14,24,44,0) 0%,#0e182c 12%,#0e182c 88%,rgba(14,24,44,0) 100%)"></div></div>
+        <div id="endLogo" class="center" style="top: 390px"><img src="assets/bmk_logo.png" style="width: 250px; height: auto" alt="BMK logo" /></div>
+        <div id="endName" class="center serif" style="top: 650px; font-size: 62px">Bhuvan Mohan Kar</div>
+        <div id="endSub" class="center caps" style="top: 740px; font-size: 28px; color: var(--gold)">Marble &amp; Tiles</div>
+        <div id="endRule" class="rule" style="top: 802px"></div>
+        <div id="endCta" class="center serif" style="top: 835px; font-size: 46px; font-style: italic; color: var(--beige)">Call for enquiries</div>
+        <div id="endPhoneWrap" class="center" style="top: 920px">
+          <div id="endPhone" style="display: inline-block; padding: 20px 44px; border: 2px solid var(--gold); border-radius: 70px; background: rgba(214, 180, 110, 0.12); font-family: var(--sans); font-weight: 700; font-size: 48px; letter-spacing: 0.04em; color: var(--cream)">+91 81700 04995</div>
+        </div>
+        <div id="endAddr1" class="center caps" style="top: 1090px; font-size: 28px; color: var(--cream); letter-spacing: 0.14em">Purulia Barakar Road</div>
+        <div id="endAddr2" class="center caps" style="top: 1136px; font-size: 28px; color: var(--cream); letter-spacing: 0.14em">Raghunathpur &#8211; 723133</div>
+        <div id="endVisit" class="center caps" style="top: 1210px; font-size: 28px; color: var(--gold); letter-spacing: 0.16em">Visit our showroom</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const up = (sel, at, d = 0.6, y = 30) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+      // frame 0 already shows the band, the first marble name and the logo
+      tl.fromTo("#hdr", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+      up("#ftr", 0.6, 0.6, 18);
+      // names: soft rise on each cut, fade before the next
+      [["#n1 .nm", 0, 3.8], ["#n2 .nm", 3.8, 6.15], ["#n3 .nm", 6.15, 9.38], ["#n4 .nm", 9.38, 12.38]].forEach(([s, a, b], i) => {
+        if (i === 0) tl.fromTo(s, { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.01 }, 0);
+        else tl.fromTo(s, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, a + 0.05);
+        tl.to(s, { opacity: 0, duration: 0.3, ease: "power2.in" }, b - 0.35);
+      });
+      // end card
+      tl.fromTo("#endShade", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 12.0);
+      tl.fromTo("#endLogo", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 12.1);
+      up("#endName", 12.15, 0.6, 24);
+      up("#endSub", 12.35, 0.5, 14);
+      tl.fromTo("#endRule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 12.5);
+      up("#endCta", 12.6, 0.5, 18);
+      tl.fromTo("#endPhone", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.6)" }, 12.8);
+      up("#endAddr1", 13.1, 0.45, 12);
+      up("#endAddr2", 13.2, 0.45, 12);
+      up("#endVisit", 13.35, 0.45, 12);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
