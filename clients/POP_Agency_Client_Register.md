@@ -50,7 +50,7 @@ Each client keeps one reel style so their reels are recognisable and no two clie
 | POP Agency (own reels) | Pop Kinetic | Outfit Bold + Inter ExtraLight | POP blue #0057ff on deep navy, white, ice blue | Kinetic type: thin "as an agency" lead with rolling bold words on the beat, drifting blue light orbs, hairline frame, logo reveal with white phone pill |
 | The Divine Oasis Resort | Gilded Night | Cormorant Garamond italic + Montserrat caps (DM Serif for big numerals) | Navy, cream, warm gold; warm night grade | Small white logo top centre, gold-kicker + italic caption, phone and @handle low; v3 adds landscape clips uncropped in a gold-ruled panel over a blurred copy; navy end card "You are invited" with gold-outlined phone pill |
 | Ranar Special | Bold Adventure (first used on the Guwahati reel, 2026-12-10; the earlier Arunachal reel predates it) | Montserrat ExtraBold block caps + Montserrat SemiBold | Charcoal, white, saffron orange | Logo top-left, saffron tag + two-line block-caps captions (second line saffron) lower-left, phone in a charcoal bar with saffron edge low, charcoal end card with saffron phone block |
-| HEU | Sunny Postcard (assigned; current Kashmir reel predates it) | Pacifico script + Poppins | White, red, sunset orange, sea blue | Logo on white card, script captions, white end card |
+| HEU | Sunny Postcard (first used on the Varanasi reel, 2026-12-10; the earlier Kashmir reel predates it) | Pacifico script + Poppins | White, HEU red, sunset orange, sea blue | Logo on white rounded card top centre, orange Poppins kicker + white Pacifico caption, white phone pill low, cream postcard end card with red/orange/blue stripes, red phone pill and postmark stamp |
 
 ## 1. BMK — M/S Bhuvan Mohan Kar Marble and Tiles
 
