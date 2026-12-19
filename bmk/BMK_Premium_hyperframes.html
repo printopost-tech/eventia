@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* BMK house style "Editorial Luxury": Playfair Display italic + Montserrat caps; navy / cream / beige / gold */
+      :root { --navy: #101b31; --cream: #f6efe2; --beige: #e3d3b8; --gold: #d6b46e; --serif: "Playfair Display"; --sans: "Montserrat"; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      video.plate { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .c { position: absolute; left: 0; width: 1080px; text-align: center; }
+      .serif { font-family: var(--serif); font-style: italic; color: var(--cream); text-shadow: 0 3px 20px rgba(0, 0, 0, 0.55); }
+      .caps { font-family: var(--sans); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3em; color: var(--gold); text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6); }
+      .rule { position: absolute; left: 480px; width: 120px; height: 2px; background: var(--gold); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26.06" data-width="1080" data-height="1920">
+      <video id="plate" class="clip plate" src="assets/base.mp4" muted data-start="0" data-duration="26.06" data-media-start="0" data-track-index="0"></video>
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="26.06" data-track-index="9"></audio>
+
+      <div id="shade" class="clip layer" data-start="0" data-duration="21.0" data-track-index="1"
+        style="background: linear-gradient(180deg, rgba(8,12,24,0.7) 0%, rgba(8,12,24,0) 22%, rgba(8,12,24,0) 55%, rgba(8,12,24,0.78) 80%, rgba(8,12,24,0.85) 100%)"></div>
+
+      <!-- hook -->
+      <div id="hook" class="clip layer" data-start="0" data-duration="2.3" data-track-index="2">
+        <div id="hkName" class="c caps" style="top: 1110px; font-size: 30px; color: var(--cream); text-shadow: 0 2px 12px rgba(0,0,0,0.95), 0 0 30px rgba(0,0,0,0.6)">Bhuvan Mohan Kar</div>
+        <div id="hkL1" class="c serif" style="top: 1160px; font-size: 130px">Stone,</div>
+        <div id="hkL2" class="c serif" style="top: 1310px; font-size: 130px">perfected.</div>
+      </div>
+
+      <!-- chrome -->
+      <div id="chrome" class="clip layer" data-start="2.1" data-duration="18.7" data-track-index="3">
+        <div id="hdr" class="c" style="top: 150px">
+          <img src="assets/bmk_logo.png" style="width: 118px; height: auto" alt="BMK logo" />
+          <div class="caps" style="font-size: 28px; margin-top: 10px; color: var(--cream)">BMK Marble &amp; Tiles</div>
+        </div>
+        <div id="ftr" class="c caps" style="top: 1640px; font-size: 34px; color: var(--cream); letter-spacing: 0.14em">+91 81700 04995</div>
+      </div>
+
+      <!-- full-frame captions -->
+      <div id="k1" class="clip layer" data-start="2.3" data-duration="3.1" data-track-index="4">
+        <div class="c caps n" style="top: 1250px; font-size: 28px">The Collection</div>
+        <div class="c serif t" style="top: 1300px; font-size: 104px">Timeless Marble</div>
+      </div>
+      <div id="k2" class="clip layer" data-start="8.5" data-duration="3.3" data-track-index="4">
+        <div class="c caps n" style="top: 1250px; font-size: 28px">Crafted by nature</div>
+        <div class="c serif t" style="top: 1300px; font-size: 104px">Rare Textures</div>
+      </div>
+      <div id="k3" class="clip layer" data-start="14.3" data-duration="3.7" data-track-index="4">
+        <div class="c caps n" style="top: 1200px; font-size: 28px">For every room</div>
+        <div class="c serif t" style="top: 1250px; font-size: 104px">Wall &amp; Floor</div>
+        <div class="c serif s" style="top: 1370px; font-size: 104px">Surfaces</div>
+      </div>
+
+      <!-- framed panel captions (navy plates: marble sits at y 560-1355) -->
+      <div id="p1" class="clip layer" data-start="5.7" data-duration="2.55" data-track-index="5">
+        <div class="c caps n" style="top: 440px; font-size: 28px">The Marble Edit · I</div>
+        <div class="c serif t" style="top: 1390px; font-size: 100px">Imperador</div>
+      </div>
+      <div id="p2" class="clip layer" data-start="12.1" data-duration="1.95" data-track-index="5">
+        <div class="c caps n" style="top: 440px; font-size: 28px">The Marble Edit · II</div>
+        <div class="c serif t" style="top: 1390px; font-size: 100px">Carrara</div>
+      </div>
+      <div id="p3" class="clip layer" data-start="18.3" data-duration="1.85" data-track-index="5">
+        <div class="c caps n" style="top: 440px; font-size: 28px">The Marble Edit · III</div>
+        <div class="c serif t" style="top: 1350px; font-size: 92px">Tabletops &amp; Accents</div>
+      </div>
+
+      <!-- end card -->
+      <div id="end" class="clip layer" data-start="20.5" data-duration="5.56" data-track-index="6">
+        <div id="endBg" class="layer" style="background: linear-gradient(180deg, rgba(14,24,44,0.9) 0%, rgba(14,24,44,0.95) 50%, rgba(14,24,44,0.97) 100%)"></div>
+        <div id="endLogo" class="c" style="top: 380px"><img src="assets/bmk_logo.png" style="width: 250px; height: auto" alt="BMK logo" /></div>
+        <div id="endName" class="c" style="top: 640px; font-family: var(--serif); font-size: 66px; color: var(--cream)">Bhuvan Mohan Kar</div>
+        <div id="endSub" class="c caps" style="top: 735px; font-size: 28px">Marble &amp; Tiles</div>
+        <div id="endRule" class="rule" style="top: 800px"></div>
+        <div id="endCta" class="c serif" style="top: 832px; font-size: 50px; color: var(--beige)">Call for enquiries</div>
+        <div id="endPhoneWrap" class="c" style="top: 925px">
+          <div id="endPhone" style="display: inline-block; padding: 20px 48px; border: 2px solid var(--gold); border-radius: 70px; background: rgba(214,180,110,0.12); font-family: var(--sans); font-weight: 700; font-size: 50px; letter-spacing: 0.04em; color: var(--cream)">+91 81700 04995</div>
+        </div>
+        <div id="endAddr1" class="c caps" style="top: 1090px; font-size: 28px; color: var(--cream); letter-spacing: 0.14em">Purulia Barakar Road</div>
+        <div id="endAddr2" class="c caps" style="top: 1136px; font-size: 28px; color: var(--cream); letter-spacing: 0.14em">Raghunathpur &#8211; 723133</div>
+        <div id="endVisit" class="c caps" style="top: 1210px; font-size: 28px; letter-spacing: 0.18em">Visit our showroom</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, at, d = 0.8, y = 30) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+      const fall = (sel, at, d = 0.4) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, at);
+      // hook on frame 0
+      tl.fromTo(["#hkName", "#hkL1"], { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+      rise("#hkL2", 0.35, 0.9, 24);
+      fall(["#hkName", "#hkL1", "#hkL2"], 1.85, 0.4);
+      // chrome
+      rise("#hdr", 2.2, 0.8, -12); rise("#ftr", 2.5, 0.8, 12); fall(["#hdr", "#ftr"], 20.4, 0.4);
+      // captions
+      [["#k1", 2.3, 5.4], ["#k2", 8.5, 11.8], ["#k3", 14.3, 18.0], ["#p1", 5.7, 8.25], ["#p2", 12.1, 14.05], ["#p3", 18.3, 20.15]].forEach(([c, a, b]) => {
+        rise(c + " .n", a + 0.1, 0.7, 14);
+        rise(c + " .t", a + 0.25, 0.9, 30);
+        if (document.querySelector(c + " .s")) rise(c + " .s", a + 0.5, 0.9, 30);
+        fall(c + " > div", b - 0.42, 0.38);
+      });
+      // end card
+      tl.fromTo("#endBg", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 20.5);
+      tl.fromTo("#endLogo", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 1.0, ease: "power3.out" }, 20.7);
+      rise("#endName", 21.1, 0.8, 22); rise("#endSub", 21.35, 0.7, 12);
+      tl.fromTo("#endRule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out" }, 21.5);
+      rise("#endCta", 21.65, 0.7, 16);
+      tl.fromTo("#endPhone", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 21.95);
+      rise("#endAddr1", 22.25, 0.6, 10); rise("#endAddr2", 22.4, 0.6, 10); rise("#endVisit", 22.6, 0.6, 10);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

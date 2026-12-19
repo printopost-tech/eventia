@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Interior Bazar house style "Quiet Luxury": Italiana + Inter; beige / taupe / brown / muted green */
+      @font-face { font-family: "Italiana"; src: url("assets/Italiana-Regular.ttf"); }
+      @font-face { font-family: "InterL"; src: url("assets/Inter-Light.otf"); font-weight: 300; }
+      @font-face { font-family: "InterM"; src: url("assets/Inter-Medium.otf"); font-weight: 500; }
+      :root { --beige: #efe7dc; --taupe: #8a7a6a; --brown: #4a3426; --green: #6f7d5c; --white: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      video.plate { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .serif { font-family: "Italiana"; color: var(--white); text-shadow: 0 2px 22px rgba(0, 0, 0, 0.45); }
+      .caps { font-family: "InterM"; font-weight: 500; text-transform: uppercase; letter-spacing: 0.32em; color: var(--beige); text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5); }
+      .lite { font-family: "InterL"; font-weight: 300; color: var(--white); text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5); }
+      .c { position: absolute; left: 0; width: 1080px; text-align: center; }
+      .l { position: absolute; left: 130px; width: 820px; }
+      .hair { position: absolute; height: 1px; background: rgba(239, 231, 220, 0.85); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.57" data-width="1080" data-height="1920">
+      <video id="plate" class="clip plate" src="assets/base.mp4" muted data-start="0" data-duration="27.57" data-media-start="0" data-track-index="0"></video>
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="27.57" data-track-index="9"></audio>
+
+      <!-- legibility shades (top + bottom), live for the footage part -->
+      <div id="shade" class="clip layer" data-start="0" data-duration="22.6" data-track-index="1"
+        style="background: linear-gradient(180deg, rgba(18,12,8,0.62) 0%, rgba(18,12,8,0) 24%, rgba(18,12,8,0) 52%, rgba(18,12,8,0.72) 82%, rgba(18,12,8,0.8) 100%)"></div>
+
+      <!-- intro -->
+      <div id="intro" class="clip layer" data-start="0" data-duration="3.15" data-track-index="2">
+        <div id="inBrand" class="c caps" style="top: 760px; font-size: 28px">Interior Bazar</div>
+        <div id="inRule" class="hair" style="left: 470px; top: 820px; width: 140px"></div>
+        <div id="inL1" class="c serif" style="top: 860px; font-size: 128px">The art of</div>
+        <div id="inL2" class="c serif" style="top: 1000px; font-size: 128px">quiet living.</div>
+      </div>
+
+      <!-- chrome: logo top-right, phone low-left -->
+      <div id="chrome" class="clip layer" data-start="3.0" data-duration="19.4" data-track-index="3">
+        <img id="lg" src="assets/ib_logo.png" alt="Interior Bazar logo" style="position: absolute; left: 860px; top: 150px; width: 110px" />
+        <div id="lgT1" class="caps" style="position: absolute; right: 236px; top: 182px; font-size: 28px; letter-spacing: 0.26em; color: var(--white)">Interior</div>
+        <div id="lgT2" class="caps" style="position: absolute; right: 236px; top: 224px; font-size: 28px; letter-spacing: 0.26em">Bazar</div>
+        <div id="ph" class="l" style="top: 1600px">
+          <div class="hair" style="left: 0; top: 26px; width: 70px"></div>
+          <div class="lite" style="position: absolute; left: 92px; top: 0; font-size: 40px; letter-spacing: 0.06em">+91 97355 97366</div>
+          <div class="caps" style="position: absolute; left: 0; top: 66px; font-size: 28px; letter-spacing: 0.22em">Ghosh Market · Durgapur</div>
+        </div>
+      </div>
+
+      <!-- chapters -->
+      <div id="ch1" class="clip layer" data-start="3.3" data-duration="4.2" data-track-index="4">
+        <div class="l caps n" style="top: 1150px; font-size: 30px">01 — The Walls</div>
+        <div class="l serif t" style="top: 1205px; font-size: 118px">Wall Panels</div>
+        <div class="l lite s" style="top: 1345px; font-size: 34px">Fluted textures in warm wood tones.</div>
+      </div>
+      <div id="ch2" class="clip layer" data-start="7.75" data-duration="6.75" data-track-index="4">
+        <div class="l caps n" style="top: 1150px; font-size: 30px">02 — The Light</div>
+        <div class="l serif t" style="top: 1205px; font-size: 118px">Curtains</div>
+        <div class="l lite s" style="top: 1345px; font-size: 34px">Sheers for light. Blackouts for calm.</div>
+      </div>
+      <div id="ch2b" class="clip layer" data-start="14.8" data-duration="4.25" data-track-index="4">
+        <div class="c serif t" style="top: 1220px; font-size: 104px">Fabric you</div>
+        <div class="c serif s" style="top: 1335px; font-size: 104px">can feel.</div>
+      </div>
+      <div id="ch3" class="clip layer" data-start="19.3" data-duration="2.95" data-track-index="4">
+        <div class="l caps n" style="top: 1150px; font-size: 30px">03 — The Ground</div>
+        <div class="l serif t" style="top: 1205px; font-size: 108px">Wooden Flooring</div>
+        <div class="l lite s" style="top: 1345px; font-size: 34px">Natural grain. A lasting finish.</div>
+      </div>
+
+      <!-- end card -->
+      <div id="end" class="clip layer" data-start="22.0" data-duration="5.57" data-track-index="5">
+        <div id="endBg" class="layer" style="background: rgba(239, 231, 220, 0.96)"></div>
+        <img id="endLogo" src="assets/ib_logo.png" alt="Interior Bazar logo" style="position: absolute; left: 425px; top: 380px; width: 230px" />
+        <div id="endName" class="c" style="top: 660px; font-family: Italiana; font-size: 104px; letter-spacing: 0.08em; color: var(--brown)">INTERIOR BAZAR</div>
+        <div id="endRule" class="hair" style="left: 470px; top: 800px; width: 140px; background: var(--taupe)"></div>
+        <div id="endSvc" class="c" style="top: 835px; font-family: InterM; font-size: 28px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--taupe)">Curtains · Wall Panels · Flooring</div>
+        <div id="endVisit" class="c" style="top: 950px; font-family: Italiana; font-size: 72px; color: var(--brown)">Visit our showroom</div>
+        <div id="endAddr" class="c" style="top: 1060px; font-family: InterL; font-size: 32px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brown)">Ghosh Market, Benachity, Durgapur</div>
+        <div id="endPhoneWrap" class="c" style="top: 1150px">
+          <div id="endPhone" style="display: inline-block; padding: 22px 56px; border: 2px solid var(--brown); font-family: InterM; font-size: 52px; letter-spacing: 0.08em; color: var(--brown)">+91 97355 97366</div>
+        </div>
+        <div id="endCta" class="c" style="top: 1300px; font-family: InterM; font-size: 28px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--green)">Call for a home consultation</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, at, d = 0.9, y = 30) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+      const fall = (sel, at, d = 0.5) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, at);
+
+      // intro on frame 0
+      tl.fromTo(["#inBrand", "#inL1"], { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo("#inRule", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.out" }, 0.2);
+      rise("#inL2", 0.5, 1.1, 24);
+      fall(["#inBrand", "#inRule", "#inL1", "#inL2"], 2.55, 0.55);
+      // chrome
+      rise(["#lg", "#lgT1", "#lgT2"], 3.1, 0.9, -12);
+      rise("#ph", 3.4, 0.9, 12);
+      fall(["#lg", "#lgT1", "#lgT2", "#ph"], 21.8, 0.5);
+      // chapters: number, title, line — staggered, soft
+      [["#ch1", 3.3, 7.5], ["#ch2", 7.75, 14.5], ["#ch3", 19.3, 22.25]].forEach(([c, a, b]) => {
+        rise(c + " .n", a + 0.1, 0.8, 16);
+        rise(c + " .t", a + 0.3, 1.0, 34);
+        rise(c + " .s", a + 0.7, 0.9, 16);
+        fall([c + " .n", c + " .t", c + " .s"], b - 0.55, 0.5);
+      });
+      rise("#ch2b .t", 14.95, 1.0, 30); rise("#ch2b .s", 15.35, 1.0, 30); fall(["#ch2b .t", "#ch2b .s"], 18.5, 0.5);
+      // end card
+      tl.fromTo("#endBg", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 22.0);
+      rise("#endLogo", 22.4, 1.0, 20);
+      rise("#endName", 22.75, 1.0, 24);
+      tl.fromTo("#endRule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.out" }, 23.1);
+      rise("#endSvc", 23.2, 0.8, 12);
+      rise("#endVisit", 23.5, 0.9, 18);
+      rise("#endAddr", 23.75, 0.8, 12);
+      rise("#endPhone", 24.0, 0.8, 12);
+      rise("#endCta", 24.3, 0.8, 10);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
