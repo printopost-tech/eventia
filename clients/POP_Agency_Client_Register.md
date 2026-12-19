@@ -87,7 +87,7 @@ Each client keeps one reel style so their reels are recognisable and no two clie
 - **Property visuals:** Actual thatched cottages, wooden bridge, garden, swimming pool, dome structures and night lighting.
 - **Creative direction:** Warm earthy tones or elegant navy and gold; authentic resort photography; only one logo per poster.
 - **Services/themes:** Thatched cottages, poolside nights, food, nature stays and Purulia sightseeing.
-- **New Year campaign:** 31 December–2 January; snacks, dinner and breakfast. Earlier brief listed pool party, DJ, band performance, cake cutting, fireworks, tribal dance and Chhau dance; lunch à la carte. Confirm final date-wise schedule before publishing. Latest instruction: do not mention Christmas on this campaign.
+- **New Year campaign:** 31 December–1 January (updated 2026-12-19 by the user; earlier brief said 31 December–2 January); snacks, dinner and breakfast. Earlier brief listed pool party, DJ, band performance, cake cutting, fireworks, tribal dance and Chhau dance; lunch à la carte. Confirm final date-wise schedule before publishing. Latest instruction: do not mention Christmas on this campaign.
 
 ## 4. Ranar Special Kolkata
 
