@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* POP house style "Pop Kinetic": Outfit Bold + Inter ExtraLight, POP blue */
+      @font-face { font-family: "OutfitB"; src: url("assets/Outfit-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "OutfitR"; src: url("assets/Outfit-Regular.ttf"); font-weight: 400; }
+      :root { --blue: #0057ff; --ink: #061a5c; --white: #ffffff; --ice: #d6e2ff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--blue); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #bg { background: radial-gradient(ellipse 900px 1300px at 50% 42%, #2f7bff 0%, #0057ff 42%, #0036b5 78%, #00227a 100%); }
+      #topLogo { position: absolute; left: 470px; top: 120px; width: 140px; }
+      /* pendulum: string + tag, pivot above the frame */
+      #pend { position: absolute; left: 0; top: -60px; width: 1080px; height: 1160px; }
+      #string { position: absolute; left: 539px; top: 0; width: 2px; height: 1000px; background: rgba(6, 26, 92, 0.85); }
+      #tag { position: absolute; left: 470px; top: 990px; width: 140px; height: 140px; border-radius: 30px; background: var(--ink); box-shadow: 0 20px 40px rgba(0, 20, 80, 0.45); }
+      #tag img { position: absolute; left: 22px; top: 26px; width: 96px; }
+      .q { position: absolute; left: 90px; width: 900px; top: 560px; text-align: center; font-family: "OutfitB"; font-weight: 700; font-size: 104px; line-height: 0.98; letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); }
+      .a { position: absolute; left: 90px; width: 900px; top: 610px; text-align: center; font-family: "OutfitB"; font-weight: 700; font-size: 132px; line-height: 0.95; text-transform: uppercase; color: var(--white); }
+      #ftr1 { position: absolute; left: 0; width: 1080px; top: 1500px; text-align: center; font-family: "OutfitB"; font-size: 30px; letter-spacing: 0.22em; color: var(--white); }
+      #ftr2 { position: absolute; left: 0; width: 1080px; top: 1552px; text-align: center; font-family: "OutfitR"; font-size: 32px; letter-spacing: 0.04em; color: var(--ice); }
+      #endLogo { position: absolute; left: 290px; top: 560px; width: 500px; }
+      #endTag { position: absolute; left: 0; width: 1080px; top: 1030px; text-align: center; font-family: "OutfitR"; font-size: 46px; color: var(--white); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12.05" data-width="1080" data-height="1920">
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="12.05" data-track-index="9"></audio>
+      <div id="bgL" class="clip layer" data-start="0" data-duration="12.05" data-track-index="0"><div id="bg" class="layer"></div></div>
+
+      <div id="chrome" class="clip layer" data-start="0" data-duration="12.05" data-track-index="1" style="z-index: 5">
+        <img id="topLogo" src="assets/pop_logo.png" alt="POP Media" />
+        <div id="ftr1">SOCIAL · DESIGN · VIDEO · WEB · ADS</div>
+        <div id="ftr2">printopost.com · +91 93328 01110</div>
+      </div>
+
+      <div id="pendL" class="clip layer" data-start="0" data-duration="8.75" data-track-index="2">
+        <div id="pend"><div id="string"></div><div id="tag"><img src="assets/pop_logo.png" alt="POP tag" /></div></div>
+      </div>
+
+      <div id="q1" class="clip layer" data-start="0" data-duration="1.1" data-track-index="3"><div class="q">Need more<br />followers?</div></div>
+      <div id="a1" class="clip layer" data-start="1.1" data-duration="1.1" data-track-index="3"><div class="a">We got<br />you.</div></div>
+      <div id="q2" class="clip layer" data-start="2.2" data-duration="1.1" data-track-index="3"><div class="q">Reels that stop<br />the scroll?</div></div>
+      <div id="a2" class="clip layer" data-start="3.3" data-duration="1.05" data-track-index="3"><div class="a">We got<br />you.</div></div>
+      <div id="q3" class="clip layer" data-start="4.35" data-duration="1.1" data-track-index="3"><div class="q">A brand people<br />remember?</div></div>
+      <div id="a3" class="clip layer" data-start="5.45" data-duration="1.05" data-track-index="3"><div class="a">We got<br />you.</div></div>
+      <div id="q4" class="clip layer" data-start="6.5" data-duration="1.05" data-track-index="3"><div class="q">A website<br />that sells?</div></div>
+      <div id="a4" class="clip layer" data-start="7.55" data-duration="1.05" data-track-index="3"><div class="a">We got<br />you.</div></div>
+
+      <div id="endL" class="clip layer" data-start="8.6" data-duration="3.45" data-track-index="4">
+        <img id="endLogo" src="assets/pop_logo.png" alt="POP Media logo" />
+        <div id="endTag">we make brands pop.</div>
+        <div id="endPhoneWrap" style="position: absolute; left: 0; width: 1080px; top: 1130px; text-align: center"><span id="endPhone" style="display: inline-block; padding: 16px 48px; border-radius: 80px; background: #ffffff; color: #0057ff; font-family: OutfitB; font-weight: 700; font-size: 54px">+91 93328 01110</span></div>
+      </div>
+    </div>
+    <script>
+      const B = 60 / 112;
+      const tl = gsap.timeline({ paused: true });
+      // pendulum swings on the beat (one swing per two beats), pivot at the top of the string
+      tl.set("#pend", { transformOrigin: "540px 0px", rotation: -16 }, 0);
+      for (let i = 0; i < 8; i++) tl.to("#pend", { rotation: i % 2 === 0 ? 16 : -16, duration: 2 * B, ease: "sine.inOut" }, 0.05 + i * 2 * B);
+      tl.to("#pend", { y: -1200, duration: 0.4, ease: "power3.in" }, 8.3);
+      // lines: questions slide up, answers punch in
+      const Q = ["#q1", "#q2", "#q3", "#q4"], A = ["#a1", "#a2", "#a3", "#a4"];
+      const qT = [0, 2.2, 4.35, 6.5], aT = [1.1, 3.3, 5.45, 7.55];
+      Q.forEach((q, i) => {
+        if (i === 0) tl.fromTo(q + " .q", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.01 }, 0);
+        else tl.fromTo(q + " .q", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, qT[i]);
+        tl.to(q + " .q", { opacity: 0, duration: 0.12 }, aT[i] - 0.12);
+      });
+      A.forEach((a, i) => {
+        tl.fromTo(a + " .a", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, aT[i]);
+        if (i < 3) tl.to(a + " .a", { opacity: 0, duration: 0.12 }, qT[i + 1] - 0.12);
+      });
+      tl.to("#a4 .a", { opacity: 0, scale: 0.9, duration: 0.2 }, 8.4);
+      tl.to("#topLogo", { opacity: 0, duration: 0.2 }, 8.4);
+      // sign-off
+      tl.fromTo("#endLogo", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 8.6);
+      tl.fromTo("#endTag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 8.95);
+      tl.fromTo("#endPhone", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 9.25);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
