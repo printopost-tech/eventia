@@ -24,7 +24,11 @@ def card(im,y,cw=560):
 
 hd=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(hd)
 for y in range(1300,H): d.line([(0,y),(W,y)],fill=(10,5,5,int(200*((y-1300)/620)**1.3)))
-card(hd,140)
+# logo only, top centre, no white card (client feedback)
+nb=Image.open(T+'heu_logo_nobg.png').convert('RGBA'); lw=560; nb=nb.resize((lw,nb.height*lw//nb.width),Image.LANCZOS); lx=(W-lw)//2; ly=150
+for y in range(0,420): ImageDraw.Draw(hd).line([(0,y),(W,y)],fill=(5,10,20,int(150*(1-y/420)**1.6)))
+shl=Image.new('RGBA',nb.size,(0,0,0,0)); shl.putalpha(nb.getchannel('A').point(lambda v:int(v*0.85)))
+glw=Image.new('RGBA',(W,H),(0,0,0,0)); glw.alpha_composite(shl,(lx,ly+3)); hd.alpha_composite(glw.filter(ImageFilter.GaussianBlur(8))); hd.alpha_composite(nb,(lx,ly))
 d=ImageDraw.Draw(hd); d.rounded_rectangle((190,1560,890,1662),radius=51,fill=WHITE+(250,))
 ctext(d,1572,'BOOK NOW',f(PS,22),RED,6); ctext(d,1598,'+91 82409 97561',f(PS,44),INK,1)
 hd.save(O+'hdr.png')
