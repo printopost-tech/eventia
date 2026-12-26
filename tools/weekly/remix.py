@@ -125,10 +125,11 @@ class Reel:
 
     def plan(self, shots, trans, td=0.45):
         self.shots, self.trans, self.td = shots, trans, td
-        self.lens = [(s['b'] - s['a']) / s.get('spd', 1) for s in shots]
+        # whole frames only, and a one-frame overlap for hard cuts, so every xfade offset falls inside its first input
+        self.lens = [round((s['b'] - s['a']) / s.get('spd', 1) * FPS) / FPS for s in shots]
         st = [0.0]
         for i, L in enumerate(self.lens[:-1]):
-            st.append(st[-1] + L - (0.0 if trans[i] == 'cut' else td))
+            st.append(round(st[-1] + L - (1 / FPS if trans[i] == 'cut' else td), 4))
         self.starts = st
         self.dur = round(st[-1] + self.lens[-1], 3)
         return st, self.dur
@@ -138,7 +139,7 @@ class Reel:
         for i, s in enumerate(self.shots):
             L = self.lens[i]
             ins += ['-i', SRC + s['src'] + '.mp4']
-            ch = f"[{i}:v]trim={s['a']}:{s['b']},setpts=(PTS-STARTPTS)/{s.get('spd', 1)},fps={FPS}"
+            ch = f"[{i}:v]trim={s['a']}:{s['b'] + 0.2},setpts=(PTS-STARTPTS)/{s.get('spd', 1)},fps={FPS},trim=duration={L:.4f},setpts=PTS-STARTPTS"
             if s.get('pre'):
                 ch += ',' + s['pre']
             if s.get('crop'):
@@ -158,9 +159,9 @@ class Reel:
             t = self.trans[i - 1]
             off = self.starts[i]
             if t == 'cut':
-                fc.append(f'[{last}][s{i}]xfade=transition=fade:duration=0.04:offset={off - 0.04:.3f}[x{i}]')
+                fc.append(f'[{last}][s{i}]xfade=transition=fade:duration={1 / FPS:.4f}:offset={off:.4f}[x{i}]')
             else:
-                fc.append(f'[{last}][s{i}]xfade=transition={t}:duration={self.td}:offset={off:.3f}[x{i}]')
+                fc.append(f'[{last}][s{i}]xfade=transition={t}:duration={self.td}:offset={off:.4f}[x{i}]')
             last = f'x{i}'
         n = len(self.shots)
         for k, L_ in enumerate(self.layers):
@@ -201,6 +202,7 @@ class Reel:
     def contact(self, times, path, w=200):
         raw = f'{self.dir}/{self.name}_raw.mp4'
         tiles = []
+        times = [t for t in times if t < self.dur - 0.05]
         for t in times:
             p = f'{self.dir}/ov/_t{t}.png'
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', raw, '-frames:v', '1', '-vf', f'scale={w}:-1', p], check=True)
