@@ -42,6 +42,7 @@ FONT = {
     'instr': CF + 'InstrumentSerif-Regular.ttf',
     'noto_b': '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf',
     'dejavu': '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+    'pf_it': R + '/tools/weekly/fonts/playfair-display-latin-400-italic.woff2',
 }
 
 
@@ -190,6 +191,8 @@ class Reel:
         """loudness to -14 LUFS and the Reels delivery check (ffmpeg-skill)."""
         S = R + '/.claude/skills/ffmpeg-skill/scripts'
         raw = f'{self.dir}/{self.name}_raw.mp4'
+        if os.path.exists(deliver_path):   # our own earlier render of this reel, never source footage
+            os.remove(deliver_path)
         subprocess.run(['python3', S + '/loudness.py', raw, '-I', '-14', '-o', deliver_path], check=True, capture_output=True)
         chk = subprocess.run(['python3', S + '/check.py', deliver_path, '--platform', 'reels'], capture_output=True, text=True)
         last = [l for l in chk.stdout.splitlines() if 'checks' in l or 'FAIL' in l]
