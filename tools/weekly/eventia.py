@@ -11,9 +11,9 @@ SERV = [('WEDDING PLANNING', '& execution, start to finish'), ('VENUE HUNTING', 
         ('MAKEUP & MEHNDI', 'for the bride & her guests'), ('E-CARDS', 'stationery design & printing'), ('GIFTS & HAMPERS', 'curated favours for guests'),
         ('TRAVEL LOGISTICS', 'for you & your guests'), ('GUEST MANAGEMENT', '& budget planning')]
 r = Reel('Eventia_NewYear_Ad', D)
-shots = [dict(src='ev_evt7', a=0.0, b=2.5, **E7), dict(src='ev_evt4', a=0.0, b=2.3, **EV)]
+shots = [dict(src='ev_new17', a=0.0, b=2.5, **EV), dict(src='ev_new19', a=0.0, b=2.3, **EV)]   # couple (hook), hands (intro)
 shots += [dict(src=f'ev_svc{i + 1}', a=0.1, b=1.9, **SV) for i in range(11)]
-shots += [dict(src=f'ev_evt{j}', a=0.3, b=1.25, **EV) for j in (1, 2, 3, 5, 6)]
+shots += [dict(src=s_, a=0.3, b=1.25, **EV) for s_ in ('ev_evt1', 'ev_new18', 'ev_new21', 'ev_new20', 'ev_evt6')]   # Haldi, Mehndi, Sangeet, Destination, Reception - each image used once
 shots += [dict(src='ev_evt7', a=0.2, b=2.9, **E7)]
 trans = ['fade', 'slideup'] + ['slideleft'] * 10 + ['slideup'] + ['cut'] * 4 + ['fade']
 st, dur = r.plan(shots, trans, td=0.3)
